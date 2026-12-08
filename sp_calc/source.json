@@ -16,9 +16,11 @@
     "envelope_requirement": "п. 5.2, формулы (5.1), (5.3), таблица 3",
     "temperature_drop_limit": "таблица 5 по пп. 5.2–5.3",
     "special_element_requirement": "пп. 5.2–5.3, формула (5.4), таблицы 4–5",
-    "gate_requirement": "п. 5.8, таблица 8"
+    "gate_requirement": "п. 5.8, таблица 8",
+    "building_thermal_requirement": "п. 5.5, таблица 7, примечания 1–2, формулы (5.5), (5.6)",
+    "building_thermal_characteristic": "пп. 5.5–5.6, приложение Д, Д.1–Д.4, формулы (Д.1)–(Д.4), контроль по таблицам К.1 и К.2"
   },
-  "scope": "Требования к ограждениям по таблице 3 при mр = 1 и отдельные случаи (5.4), таблица 8. Расчёт Rпр поддерживает надземную непрозрачную стену из материальных слоёв.",
+  "scope": "Требования к ограждениям по таблице 3 при mр = 1 и отдельные случаи (5.4), таблица 8. Расчёт Rпр поддерживает надземную непрозрачную стену из материальных слоёв. Комплексное требование по таблице 7 и приложению Д для замкнутой отапливаемой оболочки.",
   "source_url": "https://meganorm.ru/mega_doc/norm/pasport_forma/0/sp_50_13330_2024_svod_pravil_teplovaya_zashchita_zdaniy.html",
   "pdf_url": "https://rsoserv.ru/wp-content/uploads/2025/02/SP-50.13330.2024-Svod-Pravil.-Teplovaya-zashhita-zdanij.pdf#page=11",
   "catalog_url": "https://protect.gost.ru/sp/details/5081dae9-9ee9-455f-80e8-d093d495361c",
@@ -35,6 +37,8 @@
     "5.2",
     "5.3",
     "5.4",
+    "5.5",
+    "5.6",
     "5.8",
     "6.5",
     "Г.1",
@@ -45,7 +49,12 @@
     "И.3",
     "И.4",
     "И.5",
-    "К.1"
+    "К.1",
+    "Д.1",
+    "Д.2",
+    "Д.3",
+    "Д.4",
+    "К.3"
   ],
   "pdf_sha256": "b44d8378fd8e6fcb7de1f9ce9a4fac2e3428a3ae39a2252e5e2d9b1387918503",
   "pdf_pages": {
@@ -64,7 +73,11 @@
     "table3": 11,
     "table4": 13,
     "table5": 14,
-    "table8": 16
+    "table8": 16,
+    "table7": 15,
+    "building_characteristic": 43,
+    "building_appendix_k_initial": 54,
+    "building_appendix_k_improved": 55
   },
   "example_climate": {
     "code": "СП 131.13330.2025",

@@ -4,6 +4,7 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
+from .building import building_thermal_characteristic, building_thermal_requirement
 from .requirements import DROP_ELEMENTS, INSIDE_SURFACES, gate_requirement, special_element_requirement
 from .thermal import (
     ENVELOPE_ELEMENTS,
@@ -45,11 +46,35 @@ def special_requirement_cli(argv, source):
         parser.error(str(exc))
 
 
+def building_cli(argv, source):
+    parser = argparse.ArgumentParser(prog="python -m sp_calc building")
+    commands = parser.add_subparsers(dest="action", required=True)
+    requirement = commands.add_parser("requirement", help="норматив по таблице 7")
+    requirement.add_argument("--heated-volume-m3", type=float, required=True)
+    requirement.add_argument("--gsop", type=float, required=True)
+    calculate = commands.add_parser("calculate", help="расчёт оболочки по приложению Д")
+    calculate.add_argument("input", type=Path, help="JSON с отапливаемым объёмом и оболочкой здания")
+    args = parser.parse_args(argv)
+    try:
+        if args.action == "requirement":
+            data = dict(heated_volume_m3=args.heated_volume_m3, gsop=args.gsop)
+            result = {**data, **building_thermal_requirement(**data)}
+        else:
+            data = json.loads(args.input.read_text(encoding="utf-8"))
+            result = building_thermal_characteristic(**data)
+        print(json.dumps({"result": result, "source": source}, indent=2, ensure_ascii=False, allow_nan=False))
+    except (ValueError, TypeError, ArithmeticError, OSError) as exc:
+        parser.error(str(exc))
+
+
 def main():
     source = json.loads(files("sp_calc").joinpath("source.json").read_text(encoding="utf-8"))
     if sys.argv[1:2] == ["norm-check"]:
         from .verification import norm_check
         return norm_check(sys.argv[2:], source)
+
+    if sys.argv[1:2] == ["building"]:
+        return building_cli(sys.argv[2:], source)
 
     if sys.argv[1:2] == ["special-requirement"]:
         return special_requirement_cli(sys.argv[2:], source)
