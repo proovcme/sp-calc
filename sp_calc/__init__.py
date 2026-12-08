@@ -1,4 +1,5 @@
 """Расчёты тепловой защиты по СП 50.13330.2024."""
 from .thermal import heating_degree_days, residential_wall_base_resistance
+from .wall import compare_residential_wall, wall_resistance
 
-__all__ = ["heating_degree_days", "residential_wall_base_resistance"]
+__all__ = ["heating_degree_days", "residential_wall_base_resistance", "wall_resistance", "compare_residential_wall"]

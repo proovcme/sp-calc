@@ -1,0 +1,30 @@
+{
+  "sections": [
+    {
+      "name": "Железобетон с утеплением",
+      "area_m2": 493,
+      "layers": [
+        {"thickness_m": 0.02, "conductivity_w_mk": 0.93},
+        {"thickness_m": 0.25, "conductivity_w_mk": 2.04},
+        {"thickness_m": 0.15, "conductivity_w_mk": 0.045}
+      ]
+    },
+    {
+      "name": "Кирпичная кладка с утеплением",
+      "area_m2": 1636,
+      "layers": [
+        {"thickness_m": 0.02, "conductivity_w_mk": 0.93},
+        {"thickness_m": 0.25, "conductivity_w_mk": 0.81},
+        {"thickness_m": 0.15, "conductivity_w_mk": 0.045}
+      ]
+    }
+  ],
+  "linear_bridges": [
+    {"name": "Откос в железобетоне", "length_m": 317, "psi_w_mk": 0.104},
+    {"name": "Откос в кладке", "length_m": 1014, "psi_w_mk": 0.094}
+  ],
+  "point_bridges": [
+    {"name": "Дюбели в железобетоне", "count": 3944, "chi_w_k": 0.0052},
+    {"name": "Дюбели в кладке", "count": 13088, "chi_w_k": 0.0048}
+  ]
+}

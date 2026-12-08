@@ -3,11 +3,13 @@
   "edition": "Базовое издание 2024 года, приказ Минстроя России от 15.05.2024 № 327/пр",
   "rules": {
     "heating_degree_days": "п. 5.2, формула (5.2)",
-    "residential_wall_base_resistance": "п. 5.2, таблица 3, позиция 1.1, графа 3, примечание 1"
+    "residential_wall_base_resistance": "п. 5.2, таблица 3, позиция 1.1, графа 3, примечание 1",
+    "wall_resistance": "п. 5.4, приложение Г, пп. Г.1–Г.2, формулы (Г.1)–(Г.7), таблицы 4 и 6",
+    "compare_residential_wall": "п. 5.1а, п. 5.2, формула (5.1); температуры совпадают с принятыми для ГСОП"
   },
-  "scope": "Жилое здание, обычный температурный режим. Для результата по стене ГСОП от 1000 до 12000 включительно. Результат до проектных поправок.",
+  "scope": "Надземная наружная стена жилого здания, обычный режим помещения. Сравнение при mр = nт = 1 и ГСОП от 1000 до 12000 включительно.",
   "source_url": "https://meganorm.ru/mega_doc/norm/pasport_forma/0/sp_50_13330_2024_svod_pravil_teplovaya_zashchita_zdaniy.html",
-  "pdf_url": "https://nav.tn.ru/cloud/iblock/bd3/bd34ae08e01127c276d7679a315ee294/SP-50.13330.2024-Teplovaya-zashchita-zdaniy.pdf#page=11",
+  "pdf_url": "https://rsoserv.ru/wp-content/uploads/2025/02/SP-50.13330.2024-Svod-Pravil.-Teplovaya-zashhita-zdanij.pdf#page=11",
   "catalog_url": "https://protect.gost.ru/sp/details/5081dae9-9ee9-455f-80e8-d093d495361c",
   "mcp_version": "0.2.8",
   "snapshot_id": "ab0f2a2110671816a78688b715b28086",
@@ -16,5 +18,32 @@
   "verification": "confirmed",
   "document_status": "active",
   "text_revision_status": "unconfirmed",
-  "applicability": "not_assessed"
+  "applicability": "not_assessed",
+  "clauses": [
+    "5.1",
+    "5.2",
+    "5.4",
+    "Г.1",
+    "Г.2",
+    "Г.3",
+    "Г.4",
+    "Г.5",
+    "И.3",
+    "И.4",
+    "И.5"
+  ],
+  "pdf_sha256": "b44d8378fd8e6fcb7de1f9ce9a4fac2e3428a3ae39a2252e5e2d9b1387918503",
+  "pdf_pages": {
+    "requirement": 11,
+    "wall": 37,
+    "layers": 38,
+    "example": 52
+  },
+  "example_climate": {
+    "code": "СП 131.13330.2025",
+    "reference": "таблица 5.1, Москва, период ≤ 8 °C",
+    "catalog_url": "https://protect.gost.ru/sp/details/0634a74e-9f91-4571-82a8-b04c3a9b6c99",
+    "pdf_url": "https://www.gpao.ru/lib/u/file/Law_docs/SP-131.2025.pdf#page=27",
+    "pdf_sha256": "72e3c93f2213a8e3cbb6e1843fd9745cd26b35212e1217de4cfa5cb3bd35b58d"
+  }
 }
