@@ -4,7 +4,7 @@ from math import fsum
 
 from .bridges import linear_psi, point_chi
 from .inertia import _inertia_profile
-from .thermal import _check_numeric, _positive, residential_wall_base_resistance
+from .thermal import _check_numeric, _positive, residential_wall_requirement
 
 
 def _elements(rows, calculate, group):
@@ -112,12 +112,13 @@ def wall_resistance(*, sections, linear_bridges, point_bridges):
     }
 
 
-def compare_residential_wall(*, gsop, r_reduced_m2k_w):
-    """Пп. 5.1а и 5.2, (5.1), (5.3). Обычная жилая стена, mр = nт = 1."""
+def compare_residential_wall(*, gsop, r_reduced_m2k_w, nt=1.0):
+    """Пп. 5.1а и 5.2, (5.1), (5.3). Rпр ≥ Rнорм для наружной жилой стены."""
     _positive("r_reduced_m2k_w", r_reduced_m2k_w)
-    required = residential_wall_base_resistance(gsop)
+    requirement = residential_wall_requirement(gsop=gsop, nt=nt)
+    required = requirement["required_m2k_w"]
     return {
-        "mp": 1.0, "nt": 1.0, "required_m2k_w": required,
+        **requirement,
         "margin_m2k_w": r_reduced_m2k_w - required,
         "meets_element_requirement": r_reduced_m2k_w >= required,
     }
