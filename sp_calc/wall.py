@@ -1,14 +1,8 @@
 """Надземная наружная стена с гладкой внутренней поверхностью и материальными слоями."""
 from math import fsum
 
-from .thermal import _check_numeric, residential_wall_base_resistance
-
-
-def _positive(name, value):
-    _check_numeric(**{name: value})
-    if value <= 0:
-        raise ValueError(f"{name} должно быть больше нуля")
-    return value
+from .bridges import linear_psi, point_chi
+from .thermal import _check_numeric, _positive, residential_wall_base_resistance
 
 
 def _elements(rows, calculate, group):
@@ -41,16 +35,27 @@ def _section(name, area_m2, layers):
     return dict(name=name, area_m2=area_m2, r_m2k_w=resistance, h_w_k=area_m2 / resistance)
 
 
-def _line(name, length_m, psi_w_mk):
+def _coefficient(given, field, calculate, key):
+    if (given is None) == (field is None):
+        raise ValueError(f"Укажите один источник: {key} или field")
+    if field is None:
+        _check_numeric(**{key: given})
+        return given
+    if not isinstance(field, dict):
+        raise ValueError("field должен содержать параметры температурного поля")
+    return calculate(**field)
+
+
+def _line(name, length_m, psi_w_mk=None, field=None):
     _positive("length_m", length_m)
-    _check_numeric(psi_w_mk=psi_w_mk)
+    psi_w_mk = _coefficient(psi_w_mk, field, linear_psi, "psi_w_mk")
     return dict(name=name, length_m=length_m, psi_w_mk=psi_w_mk, h_w_k=length_m * psi_w_mk)
 
 
-def _point(name, count, chi_w_k):
+def _point(name, count, chi_w_k=None, field=None):
     if type(count) is not int or count < 1:
         raise ValueError("count должно быть положительным целым числом")
-    _check_numeric(chi_w_k=chi_w_k)
+    chi_w_k = _coefficient(chi_w_k, field, point_chi, "chi_w_k")
     return dict(name=name, count=count, chi_w_k=chi_w_k, h_w_k=count * chi_w_k)
 
 
@@ -59,7 +64,7 @@ def wall_resistance(*, sections, linear_bridges, point_bridges):
 
     Площади непересекающихся участков в м² без заполнений проёмов. Длины
     и количества на весь фрагмент. Пустой список означает отсутствие узлов
-    соответствующего типа. ψ и χ задаёт инженер для выбранных узлов.
+    соответствующего типа. Каждый узел принимает готовый ψ или χ либо результаты поля.
     """
     parts = _elements(sections, _section, "sections")
     lines = _elements(linear_bridges, _line, "linear_bridges")

@@ -5,7 +5,10 @@
     "heating_degree_days": "п. 5.2, формула (5.2)",
     "residential_wall_base_resistance": "п. 5.2, таблица 3, позиция 1.1, графа 3, примечание 1",
     "wall_resistance": "п. 5.4, приложение Г, пп. Г.1–Г.2, формулы (Г.1)–(Г.7), таблицы 4 и 6",
-    "compare_residential_wall": "п. 5.1а, п. 5.2, формула (5.1); температуры совпадают с принятыми для ГСОП"
+    "compare_residential_wall": "п. 5.1а, п. 5.2, формула (5.1); температуры совпадают с принятыми для ГСОП",
+    "linear_psi": "приложение Г, Г.3, формулы (Г.8)–(Г.10), пример И.4, таблица И.2",
+    "point_chi": "приложение Г, Г.4, формулы (Г.11)–(Г.12), пример И.4, таблица И.2",
+    "surface_heat_flow_w": "приложение Г, Г.5, формулы (Г.13)–(Г.14)"
   },
   "scope": "Надземная наружная стена жилого здания, обычный режим помещения. Сравнение при mр = nт = 1 и ГСОП от 1000 до 12000 включительно.",
   "source_url": "https://meganorm.ru/mega_doc/norm/pasport_forma/0/sp_50_13330_2024_svod_pravil_teplovaya_zashchita_zdaniy.html",
@@ -37,7 +40,10 @@
     "requirement": 11,
     "wall": 37,
     "layers": 38,
-    "example": 52
+    "example": 52,
+    "linear_field": 38,
+    "point_field": 39,
+    "example_field_flows": 50
   },
   "example_climate": {
     "code": "СП 131.13330.2025",

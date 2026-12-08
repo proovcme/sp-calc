@@ -10,6 +10,13 @@ def _check_numeric(**values):
             raise ValueError(f"{name} должно быть конечным")
 
 
+def _positive(name, value):
+    _check_numeric(**{name: value})
+    if value <= 0:
+        raise ValueError(f"{name} должно быть больше нуля")
+    return value
+
+
 def heating_degree_days(*, indoor_c: float, period_mean_c: float, days: int) -> float:
     """СП 50.13330.2024, п. 5.2, (5.2). ГСОП = (tв − tот) × zот, °C·сут/год.
 
