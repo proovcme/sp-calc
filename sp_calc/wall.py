@@ -112,13 +112,17 @@ def wall_resistance(*, sections, linear_bridges, point_bridges):
     }
 
 
-def compare_residential_wall(*, gsop, r_reduced_m2k_w, nt=1.0):
-    """Пп. 5.1а и 5.2, (5.1), (5.3). Rпр ≥ Rнорм для наружной жилой стены."""
+def _compare_resistance(*, r_reduced_m2k_w, requirement):
     _positive("r_reduced_m2k_w", r_reduced_m2k_w)
-    requirement = residential_wall_requirement(gsop=gsop, nt=nt)
     required = requirement["required_m2k_w"]
     return {
         **requirement,
         "margin_m2k_w": r_reduced_m2k_w - required,
         "meets_element_requirement": r_reduced_m2k_w >= required,
     }
+
+
+def compare_residential_wall(*, gsop, r_reduced_m2k_w, nt=1.0):
+    """Пп. 5.1а и 5.2, (5.1), (5.3). Rпр ≥ Rнорм для наружной жилой стены."""
+    return _compare_resistance(r_reduced_m2k_w=r_reduced_m2k_w,
+                               requirement=residential_wall_requirement(gsop=gsop, nt=nt))
