@@ -6,15 +6,18 @@
       "layers": [
         {
           "thickness_m": 0.02,
-          "conductivity_w_mk": 0.93
+          "conductivity_w_mk": 0.93,
+          "heat_absorption_w_m2k": 11.09
         },
         {
           "thickness_m": 0.25,
-          "conductivity_w_mk": 2.04
+          "conductivity_w_mk": 2.04,
+          "heat_absorption_w_m2k": 18.95
         },
         {
           "thickness_m": 0.15,
-          "conductivity_w_mk": 0.045
+          "conductivity_w_mk": 0.045,
+          "heat_absorption_w_m2k": 0.69
         }
       ]
     },
@@ -24,15 +27,18 @@
       "layers": [
         {
           "thickness_m": 0.02,
-          "conductivity_w_mk": 0.93
+          "conductivity_w_mk": 0.93,
+          "heat_absorption_w_m2k": 11.09
         },
         {
           "thickness_m": 0.25,
-          "conductivity_w_mk": 0.81
+          "conductivity_w_mk": 0.81,
+          "heat_absorption_w_m2k": 10.12
         },
         {
           "thickness_m": 0.15,
-          "conductivity_w_mk": 0.045
+          "conductivity_w_mk": 0.045,
+          "heat_absorption_w_m2k": 0.69
         }
       ]
     }
@@ -44,10 +50,12 @@
       "field": {
         "indoor_c": 20,
         "outdoor_c": -28,
-        "thermal_inertia": 5,
         "model_w_m": 12,
         "reference_flows_w_m": [
           7
+        ],
+        "section_names": [
+          "Железобетон с утеплением"
         ]
       }
     },
@@ -57,10 +65,12 @@
       "field": {
         "indoor_c": 20,
         "outdoor_c": -28,
-        "thermal_inertia": 5,
         "model_w_m": 11.2,
         "reference_flows_w_m": [
           6.7
+        ],
+        "section_names": [
+          "Кирпичная кладка с утеплением"
         ]
       }
     }
@@ -72,9 +82,11 @@
       "field": {
         "indoor_c": 20,
         "outdoor_c": -28,
-        "thermal_inertia": 5,
         "model_w": 1.9,
-        "reference_w": 1.65
+        "reference_w": 1.65,
+        "section_names": [
+          "Железобетон с утеплением"
+        ]
       }
     },
     {
@@ -83,9 +95,11 @@
       "field": {
         "indoor_c": 20,
         "outdoor_c": -28,
-        "thermal_inertia": 5,
         "model_w": 1.8,
-        "reference_w": 1.57
+        "reference_w": 1.57,
+        "section_names": [
+          "Кирпичная кладка с утеплением"
+        ]
       }
     }
   ]

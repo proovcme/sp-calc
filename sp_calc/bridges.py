@@ -1,13 +1,21 @@
 """Удельные потери теплоты через узлы по СП 50.13330.2024, Г.3–Г.5."""
+from fractions import Fraction
 from math import fsum
 
+from .inertia import _inertia_profile
 from .thermal import _check_numeric, _positive
 
 
-def _delta_t(indoor_c, outdoor_c, thermal_inertia):
-    _check_numeric(indoor_c=indoor_c, outdoor_c=outdoor_c, thermal_inertia=thermal_inertia)
+def _delta_t(indoor_c, outdoor_c, thermal_inertia, layers):
+    if (thermal_inertia is None) == (layers is None):
+        raise ValueError("Укажите один источник D: layers или thermal_inertia")
+    if layers is not None:
+        thermal_inertia = sum(_inertia_profile(layers))
+    _check_numeric(indoor_c=indoor_c, outdoor_c=outdoor_c)
+    if not isinstance(thermal_inertia, Fraction):
+        _check_numeric(thermal_inertia=thermal_inertia)
     if not 0 < thermal_inertia < 8.5:
-        raise ValueError("Для метода Г.3–Г.5 требуется 0 < D < 8,5")
+        raise ValueError(f"Для метода Г.3–Г.5 требуется 0 < D < 8,5. Получено D = {float(thermal_inertia)!r}")
     return _positive("tв − tн", indoor_c - outdoor_c)
 
 
@@ -32,14 +40,14 @@ def _reference_loss(delta_t, *, area_per_m_m2_m, resistance_m2k_w):
                       / _positive("resistance_m2k_w", resistance_m2k_w))
 
 
-def linear_psi(*, indoor_c, outdoor_c, thermal_inertia, model_w_m,
+def linear_psi(*, indoor_c, outdoor_c, model_w_m, thermal_inertia=None, layers=None,
                reference_flows_w_m=None, reference_sections=None):
     """Г.3, (Г.8)–(Г.10). ψ = (Qᴸ − ΣQᵢ)/ΔT, Вт/(м·°C), при D < 8,5.
 
     Потери 2D-узла и однородных частей на метр стыка. Исходные однородные
     части задаются потоками либо площадями на метр и условными сопротивлениями.
     """
-    dt = _delta_t(indoor_c, outdoor_c, thermal_inertia)
+    dt = _delta_t(indoor_c, outdoor_c, thermal_inertia, layers)
     _loss("model_w_m", model_w_m)
     if (reference_flows_w_m is None) == (reference_sections is None):
         raise ValueError("Укажите один вид исходных данных: reference_flows_w_m или reference_sections")
@@ -58,13 +66,13 @@ def linear_psi(*, indoor_c, outdoor_c, thermal_inertia, model_w_m,
     return psi
 
 
-def point_chi(*, indoor_c, outdoor_c, thermal_inertia, model_w, reference_w):
+def point_chi(*, indoor_c, outdoor_c, model_w, reference_w, thermal_inertia=None, layers=None):
     """Г.4, (Г.11)–(Г.12). χ = (Q − Q̃)/ΔT, Вт/°C, при D < 8,5.
 
     Два 3D-расчёта одного узла при одинаковых граничных условиях.
     model_w относится к одному включению, reference_w — к узлу без него.
     """
-    dt = _delta_t(indoor_c, outdoor_c, thermal_inertia)
+    dt = _delta_t(indoor_c, outdoor_c, thermal_inertia, layers)
     chi = (_loss("model_w", model_w) - _loss("reference_w", reference_w)) / dt
     _check_numeric(chi_w_k=chi)
     return chi

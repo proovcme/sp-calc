@@ -1,7 +1,9 @@
 """Надземная наружная стена с гладкой внутренней поверхностью и материальными слоями."""
+from functools import partial
 from math import fsum
 
 from .bridges import linear_psi, point_chi
+from .inertia import _inertia_profile
 from .thermal import _check_numeric, _positive, residential_wall_base_resistance
 
 
@@ -19,7 +21,7 @@ def _elements(rows, calculate, group):
     return results
 
 
-def _layer(thickness_m, conductivity_w_mk, service_factor=1.0):
+def _layer(thickness_m, conductivity_w_mk, service_factor=1.0, heat_absorption_w_m2k=None):
     """Термическое сопротивление материального слоя, (Г.7)."""
     return (_positive("thickness_m", thickness_m) / _positive("conductivity_w_mk", conductivity_w_mk)
             * _positive("service_factor", service_factor))
@@ -32,10 +34,15 @@ def _section(name, area_m2, layers):
     # Табл. 4, поз. 1 и табл. 6, поз. 1. Зимний режим наружной стены.
     resistance = 1 / 8.7 + fsum(_elements(layers, _layer, "layers")) + 1 / 23
     _positive("section_resistance", resistance)
-    return dict(name=name, area_m2=area_m2, r_m2k_w=resistance, h_w_k=area_m2 / resistance)
+    section = dict(name=name, area_m2=area_m2, r_m2k_w=resistance, h_w_k=area_m2 / resistance)
+    if any("heat_absorption_w_m2k" in layer for layer in layers):
+        terms = _inertia_profile(layers)
+        section["layer_thermal_inertia"] = [float(term) for term in terms]
+        section["thermal_inertia"] = sum(terms)
+    return section
 
 
-def _coefficient(given, field, calculate, key):
+def _coefficient(given, field, calculate, key, sections):
     if (given is None) == (field is None):
         raise ValueError(f"Укажите один источник: {key} или field")
     if field is None:
@@ -43,19 +50,38 @@ def _coefficient(given, field, calculate, key):
         return given
     if not isinstance(field, dict):
         raise ValueError("field должен содержать параметры температурного поля")
-    return calculate(**field)
+    params = field.copy()
+    selected = params.pop("section_names", None)
+    if "layers" in params:
+        raise ValueError("Для узла стены укажите section_names, чтобы использовать слои из sections")
+    if selected is None and not any("thermal_inertia" in section for section in sections):
+        return calculate(**params)  # Совместимость с исходными данными версии 0.3.
+    if "thermal_inertia" in params:
+        raise ValueError("Для поля с данными участков D вычисляется только из слоёв стены")
+    if selected is None and len(sections) == 1:
+        selected = [sections[0]["name"]]
+    if not isinstance(selected, (list, tuple)) or not selected:
+        raise ValueError("В field.section_names укажите участки однородной конструкции узла")
+    inertia = []
+    for name in selected:
+        matches = [s for s in sections if s["name"] == name]
+        if len(matches) != 1 or "thermal_inertia" not in matches[0]:
+            raise ValueError(f"Для участка {name!r} нужна однозначная ссылка и теплоусвоение всех слоёв")
+        inertia.append(matches[0]["thermal_inertia"])
+    # Для нескольких однородных частей условие должно выполняться для каждой.
+    return calculate(**params, thermal_inertia=max(inertia))
 
 
-def _line(name, length_m, psi_w_mk=None, field=None):
+def _line(sections, /, name, length_m, psi_w_mk=None, field=None):
     _positive("length_m", length_m)
-    psi_w_mk = _coefficient(psi_w_mk, field, linear_psi, "psi_w_mk")
+    psi_w_mk = _coefficient(psi_w_mk, field, linear_psi, "psi_w_mk", sections)
     return dict(name=name, length_m=length_m, psi_w_mk=psi_w_mk, h_w_k=length_m * psi_w_mk)
 
 
-def _point(name, count, chi_w_k=None, field=None):
+def _point(sections, /, name, count, chi_w_k=None, field=None):
     if type(count) is not int or count < 1:
         raise ValueError("count должно быть положительным целым числом")
-    chi_w_k = _coefficient(chi_w_k, field, point_chi, "chi_w_k")
+    chi_w_k = _coefficient(chi_w_k, field, point_chi, "chi_w_k", sections)
     return dict(name=name, count=count, chi_w_k=chi_w_k, h_w_k=count * chi_w_k)
 
 
@@ -67,8 +93,12 @@ def wall_resistance(*, sections, linear_bridges, point_bridges):
     соответствующего типа. Каждый узел принимает готовый ψ или χ либо результаты поля.
     """
     parts = _elements(sections, _section, "sections")
-    lines = _elements(linear_bridges, _line, "linear_bridges")
-    points = _elements(point_bridges, _point, "point_bridges")
+    lines = _elements(linear_bridges, partial(_line, parts), "linear_bridges")
+    points = _elements(point_bridges, partial(_point, parts), "point_bridges")
+    # Для JSON округляем только после проверки узлов по точному значению D.
+    for section in parts:
+        if "thermal_inertia" in section:
+            section["thermal_inertia"] = float(section["thermal_inertia"])
     area = _positive("wall_area_m2", fsum(p["area_m2"] for p in parts))
     planar_h = _positive("planar_h_w_k", fsum(p["h_w_k"] for p in parts))
     total_h = _positive("total_h_w_k", fsum(p["h_w_k"] for p in parts + lines + points))
