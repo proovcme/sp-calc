@@ -1,0 +1,14 @@
+{
+  "rectangle": {
+    "length_m": 10,
+    "width_m": 8,
+    "mean_buried_wall_height_m": 2
+  },
+  "grade_edges": [],
+  "buried_edges": [
+    {
+      "length_m": 36,
+      "psi_w_mk": 0.1
+    }
+  ]
+}

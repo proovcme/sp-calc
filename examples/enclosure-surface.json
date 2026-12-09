@@ -1,0 +1,6 @@
+{
+  "indoor_c": 20,
+  "min_surface_c": 11,
+  "surface": "opaque_enclosure",
+  "room_type": "kitchen"
+}

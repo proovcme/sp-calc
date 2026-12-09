@@ -1,0 +1,33 @@
+{
+  "area_m2": 12,
+  "r_conditional_m2k_w": 2,
+  "gsop": 4200,
+  "linear_bridges": [
+    {
+      "kind": "panel_joint",
+      "length_m": 8,
+      "psi_w_mk": 0.12
+    },
+    {
+      "kind": "head",
+      "length_m": 4,
+      "psi_w_mk": 0.2
+    },
+    {
+      "kind": "side",
+      "length_m": 6,
+      "psi_w_mk": 0.2
+    },
+    {
+      "kind": "sill",
+      "length_m": 4,
+      "psi_w_mk": 0.2
+    }
+  ],
+  "hinges": [
+    {
+      "count": 6,
+      "chi_w_k": 0.04
+    }
+  ]
+}

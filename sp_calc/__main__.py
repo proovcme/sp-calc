@@ -5,6 +5,14 @@ from importlib.resources import files
 from pathlib import Path
 
 from .building import building_thermal_characteristic, building_thermal_requirement
+from .enclosures import gate_resistance, residential_glazing_mean_check, surface_temperature_check
+from .ground import (
+    annual_ground_heat_loss,
+    buried_wall_resistance,
+    ground_floor_resistance,
+    rectangular_floor_zones,
+    uniform_buried_wall_zones,
+)
 from .requirements import DROP_ELEMENTS, INSIDE_SURFACES, gate_requirement, special_element_requirement
 from .thermal import (
     ENVELOPE_ELEMENTS,
@@ -67,11 +75,41 @@ def building_cli(argv, source):
         parser.error(str(exc))
 
 
+def enclosure_cli(argv, source):
+    routes = {
+        "ground-floor": ground_floor_resistance,
+        "buried-wall": buried_wall_resistance,
+        "annual-ground-loss": annual_ground_heat_loss,
+        "gate": gate_resistance,
+        "surface": surface_temperature_check,
+        "glazing-mean": residential_glazing_mean_check,
+    }
+    parser = argparse.ArgumentParser(prog="python -m sp_calc enclosure")
+    parser.add_argument("case", choices=routes)
+    parser.add_argument("input", type=Path, help="JSON с исходными данными")
+    args = parser.parse_args(argv)
+    try:
+        data = json.loads(args.input.read_text(encoding="utf-8"))
+        if args.case == "ground-floor" and "rectangle" in data:
+            geometry = rectangular_floor_zones(**data.pop("rectangle"))
+            data = dict(**data, **geometry)
+        if args.case == "buried-wall" and "uniform_wall" in data:
+            geometry = uniform_buried_wall_zones(**data.pop("uniform_wall"))
+            data = dict(**data, **geometry)
+        result = routes[args.case](**data)
+        print(json.dumps({"result": result, "source": source}, indent=2, ensure_ascii=False, allow_nan=False))
+    except (ValueError, TypeError, ArithmeticError, OSError) as exc:
+        parser.error(str(exc))
+
+
 def main():
     source = json.loads(files("sp_calc").joinpath("source.json").read_text(encoding="utf-8"))
     if sys.argv[1:2] == ["norm-check"]:
         from .verification import norm_check
         return norm_check(sys.argv[2:], source)
+
+    if sys.argv[1:2] == ["enclosure"]:
+        return enclosure_cli(sys.argv[2:], source)
 
     if sys.argv[1:2] == ["building"]:
         return building_cli(sys.argv[2:], source)

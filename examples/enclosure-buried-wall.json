@@ -1,0 +1,14 @@
+{
+  "uniform_wall": {
+    "perimeter_m": 36,
+    "depth_m": 3
+  },
+  "grade_edges": [
+    {
+      "length_m": 36,
+      "psi_w_mk": 0.05
+    }
+  ],
+  "insulation_thickness_m": 0.08,
+  "insulation_conductivity_w_mk": 0.04
+}

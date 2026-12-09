@@ -18,9 +18,19 @@
     "special_element_requirement": "пп. 5.2–5.3, формула (5.4), таблицы 4–5",
     "gate_requirement": "п. 5.8, таблица 8",
     "building_thermal_requirement": "п. 5.5, таблица 7, примечания 1–2, формулы (5.5), (5.6)",
-    "building_thermal_characteristic": "пп. 5.5–5.6, приложение Д, Д.1–Д.4, формулы (Д.1)–(Д.4), контроль по таблицам К.1 и К.2"
+    "building_thermal_characteristic": "пп. 5.5–5.6, приложение Д, Д.1–Д.4, формулы (Д.1)–(Д.4), контроль по таблицам К.1 и К.2",
+    "rectangular_floor_zones": "Г.7, рисунок Г.1, зоны шириной 2 м и эффективная полоса",
+    "ground_floor_resistance": "Г.7, (Г.15), (Г.16), таблица Г.3",
+    "uniform_buried_wall_zones": "Г.7, рисунок Г.2, зоны высотой 2 м",
+    "buried_wall_resistance": "Г.7, (Г.17), (Г.18), таблица Г.4",
+    "annual_ground_heat_loss": "Г.7, абзац после таблицы Г.4, среднегодовая температура и полный год",
+    "gate_resistance": "п. 5.8, таблица 8, Г.8 и (Г.1)",
+    "surface_temperature_check": "п. 5.7, минимальная температура поверхности",
+    "residential_glazing_mean_check": "п. 5.7, средняя температура остекления жилого помещения при доле остекления > 50 %",
+    "saturated_vapor_pressure": "п. 8.6, (8.9)",
+    "dew_point": "п. 5.7 и обратная подстановка (8.3), (8.9)"
   },
-  "scope": "Требования к ограждениям по таблице 3 при mр = 1 и отдельные случаи (5.4), таблица 8. Расчёт Rпр поддерживает надземную непрозрачную стену из материальных слоёв. Комплексное требование по таблице 7 и приложению Д для замкнутой отапливаемой оболочки.",
+  "scope": "Требования к ограждениям по таблице 3 при mр = 1 и отдельные случаи (5.4), таблица 8. Расчёт Rпр поддерживает надземную непрозрачную стену из материальных слоёв. Комплексное требование по таблице 7 и приложению Д для замкнутой отапливаемой оболочки. Полы и стены в грунте, закрытые ворота и санитарные проверки температур поверхности.",
   "source_url": "https://meganorm.ru/mega_doc/norm/pasport_forma/0/sp_50_13330_2024_svod_pravil_teplovaya_zashchita_zdaniy.html",
   "pdf_url": "https://rsoserv.ru/wp-content/uploads/2025/02/SP-50.13330.2024-Svod-Pravil.-Teplovaya-zashhita-zdanij.pdf#page=11",
   "catalog_url": "https://protect.gost.ru/sp/details/5081dae9-9ee9-455f-80e8-d093d495361c",
@@ -39,6 +49,7 @@
     "5.4",
     "5.5",
     "5.6",
+    "5.7",
     "5.8",
     "6.5",
     "Г.1",
@@ -54,7 +65,10 @@
     "Д.2",
     "Д.3",
     "Д.4",
-    "К.3"
+    "К.3",
+    "Г.7",
+    "Г.8",
+    "8.6"
   ],
   "pdf_sha256": "b44d8378fd8e6fcb7de1f9ce9a4fac2e3428a3ae39a2252e5e2d9b1387918503",
   "pdf_pages": {
@@ -77,7 +91,12 @@
     "table7": 15,
     "building_characteristic": 43,
     "building_appendix_k_initial": 54,
-    "building_appendix_k_improved": 55
+    "building_appendix_k_improved": 55,
+    "sanitary_surface": 16,
+    "ground_floor": 40,
+    "ground_zones": 41,
+    "ground_wall_and_gate": 42,
+    "saturated_vapor_pressure": 24
   },
   "example_climate": {
     "code": "СП 131.13330.2025",
