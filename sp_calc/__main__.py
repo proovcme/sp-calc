@@ -5,6 +5,12 @@ from importlib.resources import files
 from pathlib import Path
 
 from .building import building_thermal_characteristic, building_thermal_requirement
+from .dormitory import (
+    dormitory_inlet_load,
+    dormitory_lighting_load,
+    dormitory_socket_load,
+    dormitory_stove_load,
+)
 from .electrical import air_conditioning_load, apartment_load, comfort_apartment_load, residential_building_load
 from .enclosures import gate_resistance, residential_glazing_mean_check, surface_temperature_check
 from .ground import (
@@ -109,6 +115,10 @@ def electrical_cli(argv):
         "apartments": apartment_load,
         "comfort": comfort_apartment_load,
         "air-conditioning": air_conditioning_load,
+        "dormitory": dormitory_inlet_load,
+        "dormitory-lighting": dormitory_lighting_load,
+        "dormitory-sockets": dormitory_socket_load,
+        "dormitory-stoves": dormitory_stove_load,
     }
     parser = argparse.ArgumentParser(prog="python -m sp_calc electrical", description="Нагрузки по СП 256")
     parser.add_argument("case", choices=routes)

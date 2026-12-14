@@ -1,0 +1,16 @@
+{
+  "general_lighting_installed_kw": 12,
+  "common_lighting": {
+    "calculated_kw": 2,
+    "basis": "Расчёт отдельной питающей линии общедомового освещения, исходное значение для примера"
+  },
+  "sockets": {"count": 160},
+  "stoves": {
+    "groups": [
+      {"count": 5, "burners": 4, "unit_kw": 6},
+      {"count": 4, "burners": 3, "unit_kw": 5},
+      {"count": 4, "burners": 2, "unit_kw": 3}
+    ]
+  },
+  "public_premises_load_kw": 8
+}
