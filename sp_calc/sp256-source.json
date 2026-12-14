@@ -1,0 +1,29 @@
+{
+  "code": "СП 256.1325800.2016",
+  "edition": "Редакция от 25.12.2025 с изменениями № 1–9, изменение № 9 введено 26.01.2026",
+  "as_of": "2026-12-14",
+  "document_status": "active",
+  "status_basis": "Карточка Росстандарта",
+  "applicability": "not_assessed",
+  "source_url": "https://meganorm.ru/mega_doc/norm_update_01032026/pravila/0/sp_256_1325800_2016_svod_pravil_elektroustanovki_zhilykh_i.html",
+  "reference_pdf_url": "https://samelectric.ru/wp-content/uploads/downloads/2026/12/SP_256_Izm9_Elektroustanovki_zhilykh_i_obschestvennykh_zdaniy.pdf#page=40",
+  "catalog_url": "https://protect.gost.ru/sp/details/27f20b47-7456-496e-9e1d-8011ddb4a956",
+  "amendment_9_url": "https://protect.gost.ru/sp/changesdetails/d438f64b-92ac-4527-8548-9b68adacfc66",
+  "amendment_9_text_url": "https://meganorm.ru/mega_doc/norm_update_01032026/prikaz/0/izmenenie_N_9_k_sp_256_1325800_2016_elektroustanovki_zhilykh.html",
+  "mcp_snapshot_id": "8565e1033daafcc9996eae3a2402ee4a",
+  "html_sha256": "2740db562874b4829cf0490732cc9d9215cd492b84565d68f1da6b6ec300f5f4",
+  "mcp_verification": "unconfirmed",
+  "text_revision_status": "unconfirmed",
+  "clauses": ["7.1.1", "7.1.2", "7.1.7", "7.1.8", "7.1.9", "7.1.10", "12.5"],
+  "clause_text_searches": {"7.1.2а": "7.1.2а Расчетную нагрузку"},
+  "rules": {
+    "apartment_load": "п. 7.1.2, формула (1), таблицы 7.1, 7.1а, 7.1а.1",
+    "comfort_apartment_load": "п. 7.1.2, формула (2), таблицы 7.2 и 7.3, п. 12.5",
+    "power_group": "п. 7.1.2а, формула (2а)",
+    "air_conditioning_room_share": "п. 7.1.2, таблица 7.1б",
+    "air_conditioning_load": "пп. 7.1.2 и 7.1.2а, формула (2а), таблица 7.5, строка 1",
+    "lift_load": "п. 7.1.7, формула (5), таблица 7.4",
+    "equipment_demand_factor": "п. 7.1.8, таблица 7.5",
+    "residential_building_load": "пп. 7.1.1, 7.1.9–7.1.10, формула (6), таблица 7.5а"
+  }
+}

@@ -1,6 +1,16 @@
-"""Расчёты тепловой защиты по СП 50.13330.2024."""
+"""Инженерные расчёты по СП 50.13330.2024 и СП 256.1325800.2016."""
 from .bridges import linear_psi, point_chi, surface_heat_flow_w
 from .building import building_thermal_characteristic, building_thermal_requirement
+from .electrical import (
+    air_conditioning_load,
+    air_conditioning_room_share,
+    apartment_load,
+    comfort_apartment_load,
+    equipment_demand_factor,
+    lift_load,
+    power_group,
+    residential_building_load,
+)
 from .enclosures import (
     dew_point,
     gate_resistance,
@@ -38,4 +48,6 @@ __all__ = [
     "special_element_requirement", "temperature_drop_limit",
     "temperature_factor", "residential_wall_requirement",
     "wall_thermal_inertia", "compare_residential_wall", "linear_psi", "point_chi", "surface_heat_flow_w",
+    "air_conditioning_load", "air_conditioning_room_share", "apartment_load", "comfort_apartment_load",
+    "equipment_demand_factor", "lift_load", "power_group", "residential_building_load",
 ]

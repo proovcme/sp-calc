@@ -5,6 +5,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from .building import building_thermal_characteristic, building_thermal_requirement
+from .electrical import air_conditioning_load, apartment_load, comfort_apartment_load, residential_building_load
 from .enclosures import gate_resistance, residential_glazing_mean_check, surface_temperature_check
 from .ground import (
     annual_ground_heat_loss,
@@ -102,7 +103,30 @@ def enclosure_cli(argv, source):
         parser.error(str(exc))
 
 
+def electrical_cli(argv):
+    routes = {
+        "residential": residential_building_load,
+        "apartments": apartment_load,
+        "comfort": comfort_apartment_load,
+        "air-conditioning": air_conditioning_load,
+    }
+    parser = argparse.ArgumentParser(prog="python -m sp_calc electrical", description="Нагрузки по СП 256")
+    parser.add_argument("case", choices=routes)
+    parser.add_argument("input", type=Path, help="JSON с исходными данными")
+    args = parser.parse_args(argv)
+    try:
+        source = json.loads(files("sp_calc").joinpath("sp256-source.json").read_text(encoding="utf-8"))
+        data = json.loads(args.input.read_text(encoding="utf-8"))
+        result = routes[args.case](**data)
+        print(json.dumps({"result": result, "source": source}, indent=2, ensure_ascii=False, allow_nan=False))
+    except (ValueError, TypeError, KeyError, ArithmeticError, OSError) as exc:
+        parser.error(str(exc))
+
+
 def main():
+    if sys.argv[1:2] == ["electrical"]:
+        return electrical_cli(sys.argv[2:])
+
     source = json.loads(files("sp_calc").joinpath("source.json").read_text(encoding="utf-8"))
     if sys.argv[1:2] == ["norm-check"]:
         from .verification import norm_check
@@ -118,7 +142,8 @@ def main():
         return special_requirement_cli(sys.argv[2:], source)
 
     parser = argparse.ArgumentParser(description="Требуемое сопротивление ограждения по СП 50",
-                                     epilog="Для онлайн-проверки оснований запустите python -m sp_calc norm-check")
+                                     epilog="СП 256: python -m sp_calc electrical --help. "
+                                            "Проверка оснований: python -m sp_calc norm-check --help")
     parser.add_argument("--indoor-c", type=float, required=True, help="расчётная температура внутри, °C")
     parser.add_argument("--period-mean-c", type=float, required=True, help="средняя температура отопительного периода, °C")
     parser.add_argument("--days", type=int, required=True, help="продолжительность того же периода, сут/год")

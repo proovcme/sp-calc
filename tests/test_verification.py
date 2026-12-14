@@ -71,3 +71,29 @@ class ReferenceTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(report["review_required"])
         self.assertEqual(report["clauses"]["Г.1"], "not_checked")
         self.assertEqual(report["tool_errors"][0]["error"], "HTTP 404")
+
+    async def test_sp256_single_document_with_lettered_clause(self):
+        source = json.loads(files("sp_calc").joinpath("sp256-source.json").read_text(encoding="utf-8"))
+
+        async def call(tool, args):
+            if tool == "sp_open_document":
+                return dict(code=source["code"], snapshot_id="live", provenance={"sha256": source["html_sha256"]})
+            if tool == "sp_read_clause":
+                return {"status": "found"}
+            if tool == "sp_search_document":
+                self.assertEqual(args["snapshot_id"], "live")
+                self.assertEqual(args["query"], source["clause_text_searches"]["7.1.2а"])
+                return {"items": [{"start": 10}]}
+            self.assertEqual(tool, "sp_check_status")
+            self.assertEqual(args["code"], source["code"])
+            return dict(verification="confirmed", document_status="active", text_revision_status="unconfirmed",
+                        evidence=[{"provenance": {"source_url": source["catalog_url"]}}])
+
+        async def pdf(doc):
+            self.fail("СП 256 проверяется по закреплённому HTML")
+
+        report = await verify_references(source, call, pdf)
+        self.assertEqual(len(report["documents"]), 1)
+        self.assertEqual(report["clauses"]["7.1.2а"], "found")
+        self.assertTrue(report["links_ok"])
+        self.assertTrue(report["review_required"])

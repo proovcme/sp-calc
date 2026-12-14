@@ -1,0 +1,17 @@
+{
+  "apartments": {
+    "table": "saint_petersburg",
+    "stove": "electric",
+    "count": 100,
+    "phase_imbalance_percent": 12,
+    "additional_groups": [
+      {"installed_kw": 10, "demand_factor": 0.8}
+    ]
+  },
+  "lifts": {"floors": 12, "motor_powers_kw": [11, 11]},
+  "common_motor_groups": [
+    {"installed_kw": 15, "count": 5, "table_row": 1}
+  ],
+  "common_lighting_kw": 4,
+  "fire_receivers_kw": [7.5, 5.5]
+}

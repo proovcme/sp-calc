@@ -1,0 +1,11 @@
+{
+  "comfort_apartments": {
+    "count": 12,
+    "declared_kw_per_apartment": 20,
+    "main_heating_kw": 12,
+    "water_heating_kw": 8,
+    "supplemental_floor_heating_kw": 2
+  },
+  "lifts": {"floors": 9, "motor_powers_kw": [9, 9]},
+  "common_lighting_kw": 2
+}

@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import sys
+from importlib.resources import files
 from importlib.util import find_spec
 from urllib.parse import urldefrag
 
@@ -33,9 +34,13 @@ async def verify_references(source, call, check_pdf):
 
     async def query(tool, args):
         try:
-            return await call(tool, args)
+            result = await call(tool, args)
+            if result.get("status") == "error":
+                raise RuntimeError(result.get("message") or result.get("error_code") or "Ошибка МСР")
+            return result
         except Exception as exc:
-            tool_errors.append({"tool": tool, "reference": args.get("number") or args.get("code") or args.get("url"),
+            tool_errors.append({"tool": tool,
+                                "reference": args.get("number") or args.get("code") or args.get("url") or args.get("query"),
                                 "error": str(exc)})
             return {}
 
@@ -43,13 +48,20 @@ async def verify_references(source, call, check_pdf):
     snapshot = html.get("snapshot_id")
     digest = html.get("provenance", {}).get("sha256")
     clauses = dict.fromkeys(source["clauses"], "not_checked")
+    clause_text_searches = source.get("clause_text_searches", {})
+    clauses.update(dict.fromkeys(clause_text_searches, "not_checked"))
     if snapshot and digest:
-        for number in clauses:
+        for number in source["clauses"]:
             result = await query("sp_read_clause", dict(snapshot_id=snapshot, expected_sha256=digest, number=number))
             clauses[number] = result.get("status", "unavailable")
+        for number, phrase in clause_text_searches.items():
+            result = await query("sp_search_document", dict(snapshot_id=snapshot, query=phrase, limit=2))
+            found = len(result.get("items", []))
+            clauses[number] = "found" if found == 1 else "ambiguous_or_unavailable"
 
     reports = []
-    for doc in (source, source["example_climate"]):
+    climate = source.get("example_climate")
+    for doc in (source, climate) if climate else (source,):
         args = dict(code=doc["code"], refresh=True)
         if doc is source and snapshot:
             args["snapshot_id"] = snapshot
@@ -60,14 +72,14 @@ async def verify_references(source, call, check_pdf):
             **{key: status.get(key) for key in ("as_of", "document_status", "verification",
                "text_revision_status", "required_changes", "missing_changes", "source_errors", "applicability")},
             "catalog_url": doc["catalog_url"], "catalog_in_evidence": doc["catalog_url"] in evidence,
-            "evidence_urls": evidence, "pdf": await check_pdf(doc),
+            "evidence_urls": evidence, "pdf": await check_pdf(doc) if "pdf_sha256" in doc else None,
         })
-    html_matches = html.get("code") == source["code"] and digest == source["html_sha256"]
+    html_matches = bool(digest and html.get("code") == source["code"] and digest == source.get("html_sha256"))
     links_ok = (html_matches and all(state == "found" for state in clauses.values())
-                and all(r["catalog_in_evidence"] and r["pdf"]["matches"] for r in reports))
+                and all(r["catalog_in_evidence"] and (r["pdf"] is None or r["pdf"]["matches"]) for r in reports))
     status_ok = all(r["document_status"] == "active" and r["verification"] == "confirmed"
                     and not r["source_errors"] for r in reports)
-    climate_needs_review = bool(reports[1]["required_changes"])
+    climate_needs_review = bool(climate and reports[1]["required_changes"])
     # СП 131 provides a pinned numeric example. The SP MCP status check does
     # not attest the revision of an external PDF, even if its hash matches.
     return {
@@ -104,9 +116,12 @@ async def _live(source):
 
 def norm_check(argv, source):
     parser = argparse.ArgumentParser(prog="python -m sp_calc norm-check", description="Проверка оснований через SP MCP")
-    parser.parse_args(argv)
+    parser.add_argument("--standard", choices=("sp50", "sp256"), default="sp50")
+    args = parser.parse_args(argv)
     if find_spec("sp_mcp") is None:
         parser.exit(2, "Для norm-check установите sp-mcp v0.2.8 в это окружение (см. README).\n")
+    if args.standard == "sp256":
+        source = json.loads(files("sp_calc").joinpath("sp256-source.json").read_text(encoding="utf-8"))
     try:
         report = asyncio.run(_live(source))
     except Exception as exc:
