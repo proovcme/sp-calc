@@ -32,6 +32,20 @@ from .ground import (
     uniform_buried_wall_zones,
 )
 from .inertia import wall_thermal_inertia
+from .public_buildings import (
+    public_cleaning_load,
+    public_combined_load,
+    public_complex_power_load,
+    public_dishwasher_load,
+    public_hall_load,
+    public_inlet_load,
+    public_kitchen_load,
+    public_light_and_socket_load,
+    public_lighting_load,
+    public_power_factor,
+    public_power_load,
+    public_socket_load,
+)
 from .requirements import gate_requirement, special_element_requirement, temperature_drop_limit
 from .thermal import (
     envelope_base_resistance,
@@ -57,4 +71,16 @@ __all__ = [
     "air_conditioning_load", "air_conditioning_room_share", "apartment_load", "comfort_apartment_load",
     "equipment_demand_factor", "lift_load", "power_group", "residential_building_load",
     "dormitory_inlet_load", "dormitory_lighting_load", "dormitory_socket_load", "dormitory_stove_load",
+    "public_cleaning_load",
+    "public_combined_load",
+    "public_complex_power_load",
+    "public_dishwasher_load",
+    "public_hall_load",
+    "public_inlet_load",
+    "public_kitchen_load",
+    "public_light_and_socket_load",
+    "public_lighting_load",
+    "public_power_factor",
+    "public_power_load",
+    "public_socket_load",
 ]

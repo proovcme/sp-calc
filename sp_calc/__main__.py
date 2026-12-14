@@ -20,6 +20,19 @@ from .ground import (
     rectangular_floor_zones,
     uniform_buried_wall_zones,
 )
+from .public_buildings import (
+    public_cleaning_load,
+    public_combined_load,
+    public_complex_power_load,
+    public_dishwasher_load,
+    public_hall_load,
+    public_inlet_load,
+    public_kitchen_load,
+    public_lighting_load,
+    public_power_factor,
+    public_power_load,
+    public_socket_load,
+)
 from .requirements import DROP_ELEMENTS, INSIDE_SURFACES, gate_requirement, special_element_requirement
 from .thermal import (
     ENVELOPE_ELEMENTS,
@@ -119,6 +132,17 @@ def electrical_cli(argv):
         "dormitory-lighting": dormitory_lighting_load,
         "dormitory-sockets": dormitory_socket_load,
         "dormitory-stoves": dormitory_stove_load,
+        "public-building": public_inlet_load,
+        "public-lighting": public_lighting_load,
+        "public-sockets": public_socket_load,
+        "public-power": public_power_load,
+        "public-kitchen": public_kitchen_load,
+        "public-dishwashers": public_dishwasher_load,
+        "public-combined": public_combined_load,
+        "public-hall": public_hall_load,
+        "public-cleaning": public_cleaning_load,
+        "public-complex": public_complex_power_load,
+        "public-power-factor": public_power_factor,
     }
     parser = argparse.ArgumentParser(prog="python -m sp_calc electrical", description="Нагрузки по СП 256")
     parser.add_argument("case", choices=routes)

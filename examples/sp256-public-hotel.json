@@ -1,0 +1,9 @@
+{
+  "table_row": 1,
+  "lighting_groups": [{"installed_kw": 50, "table_row": 1}],
+  "socket_groups": [{"count": 250, "table_row": 2}],
+  "power_groups": [
+    {"table_row": 5, "receiver_powers_kw": [12, 12, 12, 12, 12]}
+  ],
+  "cooling_kw": 56
+}

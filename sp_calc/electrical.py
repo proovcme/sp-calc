@@ -70,6 +70,22 @@ def _lookup(x, nodes, values, table, *, interpolate):
     raise ValueError(f"таблица {table}: нет расчётного коэффициента для {x}")
 
 
+def _documented_basis(value, name):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{name}: укажите основание проектного значения")
+    return value
+
+
+def _coefficient_with_project_value(tabulated, factor, basis, *, name, clause, gap):
+    if tabulated is None:
+        if factor is None:
+            raise ValueError(f"п. {clause}: {gap}. Укажите {name} и project_basis")
+        return _factor(factor, name), _documented_basis(basis, "project_basis")
+    if factor is not None or basis is not None:
+        raise ValueError(f"п. {clause}: проектное значение предусмотрено только вне заданного диапазона")
+    return tabulated, clause
+
+
 def power_group(*, installed_kw, demand_factor, utilization_factor=1, noncoincidence_factor=1):
     """Формула (2а) для группы однотипных работающих приёмников."""
     total = (_number(installed_kw, "installed_kw") * _factor(demand_factor, "demand_factor")
@@ -228,6 +244,13 @@ def _residential_correction(apartments, region_group, correction_kw_factor, corr
     return values[region_group], "7.5а"
 
 
+def _fire_supply_line(fire_receivers_kw):
+    if fire_receivers_kw is None:
+        return None
+    fire_kw = fsum(_number(power, "fire_receivers_kw") for power in fire_receivers_kw)
+    return {"clause": "7.1.9", "demand_factor": 1, "calculated_kw": fire_kw}
+
+
 def residential_building_load(*, apartments=None, comfort_apartments=None, lifts=None,
                               common_motor_groups=(), other_common_groups=(), common_lighting_kw=0,
                               fire_receivers_kw=None, region_group=None, correction_kw_factor=None,
@@ -257,10 +280,6 @@ def residential_building_load(*, apartments=None, comfort_apartments=None, lifts
     lighting_kw = _number(common_lighting_kw, "common_lighting_kw")
     lighting_added_kw = 0 if dwelling["includes_common_lighting"] else lighting_kw
     corrected_kw = correction * dwelling["calculated_kw"]
-    fire = None
-    if fire_receivers_kw is not None:
-        fire_kw = fsum(_number(power, "fire_receivers_kw") for power in fire_receivers_kw)
-        fire = {"clause": "7.1.9", "demand_factor": 1, "calculated_kw": fire_kw}
     return {
         "clause": "7.1.10", "formula": "(6)", "apartments": dwelling,
         "regional_group": region_group, "correction_factor": correction, "correction_basis": basis,
@@ -269,5 +288,5 @@ def residential_building_load(*, apartments=None, comfort_apartments=None, lifts
         "common_lighting": {"clause": "7.1.1", "group_demand_factor": 1, "group_kw": lighting_kw,
                             "added_to_feeder_kw": lighting_added_kw},
         "calculated_kw": corrected_kw + .9 * common_kw + lighting_added_kw,
-        "fire_supply_line": fire,
+        "fire_supply_line": _fire_supply_line(fire_receivers_kw),
     }

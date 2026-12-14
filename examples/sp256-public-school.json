@@ -1,0 +1,19 @@
+{
+  "table_row": 2,
+  "lighting_groups": [
+    {"installed_kw": 25, "table_row": 3}
+  ],
+  "socket_groups": [
+    {"count": 100, "table_row": 1}
+  ],
+  "power_groups": [
+    {"receiver_powers_kw": [10, 4, 4], "table_row": 13}
+  ],
+  "kitchen": {
+    "thermal_powers_kw": [12, 10, 6, 6, 6],
+    "dishwashers": {"receiver_powers_kw": [9, 9], "water_supply": "cold"},
+    "service_groups": [{"receiver_powers_kw": [3, 3]}],
+    "institutional_inlet": true
+  },
+  "fire_receivers_kw": [5, 3]
+}

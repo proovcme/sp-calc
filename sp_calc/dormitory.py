@@ -3,7 +3,7 @@
 from bisect import bisect_left
 from math import fsum
 
-from .electrical import _count, _factor, _lookup, _number
+from .electrical import _coefficient_with_project_value, _count, _documented_basis, _lookup, _number
 
 
 _LIGHTING_LIMITS_KW = (5, 10, 15, 25, 50, 100, 200)
@@ -13,22 +13,6 @@ _SOCKET_SIMULTANEITY = (1, .9, .8, .7, .6, .5, .4)
 _STOVE_COUNTS = (1, 2, 20, 100, 200)
 _STOVE_DEMAND = (1, .9, .4, .2, .15)
 _BURNER_FACTORS = {2: .5, 3: .75, 4: 1}
-
-
-def _documented_basis(value, name):
-    if not isinstance(value, str) or not value.strip():
-        raise ValueError(f"{name}: укажите основание проектного значения")
-    return value
-
-
-def _demand_with_project_value(tabulated, factor, basis, *, name, clause, gap):
-    if tabulated is None:
-        if factor is None:
-            raise ValueError(f"п. {clause}: {gap}. Укажите {name} и project_basis")
-        return _factor(factor, name), _documented_basis(basis, "project_basis")
-    if factor is not None or basis is not None:
-        raise ValueError(f"п. {clause}: проектное значение предусмотрено только вне заданного диапазона")
-    return tabulated, clause
 
 
 def dormitory_lighting_load(*, installed_kw, circuit="feeder"):
@@ -56,7 +40,7 @@ def dormitory_socket_load(*, count, project_simultaneity_factor=None, project_ba
     else:
         tabulated = .35 if count > 650 else None
 
-    factor, basis = _demand_with_project_value(
+    factor, basis = _coefficient_with_project_value(
         tabulated, project_simultaneity_factor, project_basis,
         name="project_simultaneity_factor", clause="7.1.4",
         gap="для 601–650 розеток коэффициент одновременности не задан",
@@ -93,7 +77,7 @@ def dormitory_stove_load(*, groups, project_demand_factor=None, project_basis=No
     tabulated = None
     if equivalent <= 200:
         tabulated = _lookup(max(1, equivalent), _STOVE_COUNTS, _STOVE_DEMAND, "7.1.5", interpolate=True)
-    demand, basis = _demand_with_project_value(
+    demand, basis = _coefficient_with_project_value(
         tabulated, project_demand_factor, project_basis,
         name="project_demand_factor", clause="7.1.5",
         gap="приведённое число плит превышает 200, последнюю точку интерполяции",
